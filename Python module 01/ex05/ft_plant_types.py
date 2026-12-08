@@ -1,0 +1,35 @@
+class Plant:
+    def __init__(self, espece: str, height: float, time: int) -> None:
+        self._espece = espece
+        self._height = height
+        self._time = time
+
+    def show(self) -> None:
+        print(f"{self._espece}: {self._height}cm, {self._time} days old")
+
+    def grow(self, amount: float) -> None:
+        self._height = round(self._height + amount,1)
+
+    def age(self) -> None:
+        self._time += 1
+
+    def set_height(self, height: int)->None:
+        if height < 0:
+            print(f"{self._espece}: Error, height can't be negative")
+            print("Height update rejected")
+        else:
+            self._height = height
+            print(f"Height updated: {int(self._height)}cm")
+
+    def set_age(self, time: int)->None:
+        if time < 0:
+            print(f"{self._espece}: Error, age can't be negative")
+            print("Age update rejected")
+        else:
+            self._time = time
+            print(f"Age updated: {self._time} days")
+    def get_height(self)-> None:
+        return self._height
+    
+    def get_age(self)-> None:
+        return self._time

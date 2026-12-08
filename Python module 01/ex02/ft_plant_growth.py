@@ -8,13 +8,21 @@ class Plant:
     def show(self) -> None:
         print(f"{self.espece}: {self.height}cm, {self.time} days old")
 
+    def grow(self, amount: float) -> None:
+        self.height = round(self.height + amount,1)
 
-if __name__ == "__main__":
-    rose = Plant("Rose", 25, 30)
-    sunflower = Plant("Sunflower", 80, 45)
-    cactus = Plant("Cactus", 15, 120)
-    print("=== Garden Plant Registry ===")
+    def age(self) -> None:
+        self.time += 1
+
+print("=== Garden Plant Growth ===")
+rose = Plant("Rose", 25.0, 30)
+rose.show()
+startingsize = rose.height
+for  day in range(1,8):
+    print(f"=== Day {day} ===")
+    rose.grow(0.8)
+    rose.age()
     rose.show()
-    sunflower.show()
-    cactus.show()
+
+print(f"Growth this week: {round(rose.height-startingsize,1)} cm")
 
