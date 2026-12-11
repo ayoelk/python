@@ -33,3 +33,36 @@ class Plant:
     
     def get_age(self)-> None:
         return self._time
+    
+class Flower(Plant):
+
+    def __init__(self, espece: str, height: float, time: int,color: str, bloom: str) -> None:
+        super().__init__(height,espece,time)
+        self._color = color
+        self._bloom = bloom
+
+    def bloom(self)->None:
+        self._bloom = 1
+        self.show()
+
+     def show(self) -> None:
+            super().show()
+            print(f"Color: {self._color}")
+            if self.bloom == 1:
+                print("Rose is blooming beautifully!")
+            else:
+                print("Rose has not bloomed yet")
+
+class Tree(Plant):
+    def __init__(self, espece: str, height: float, time: int,color: str, bloom: str) -> None:
+        super().__init__(height,espece,time)
+        self._color = color
+        self._bloom = bloom
+
+
+class Vegetable(Plant):
+
+    def harvest_season()->None:
+
+    def nutritional()->None:
+
