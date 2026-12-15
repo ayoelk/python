@@ -46,23 +46,27 @@ class Flower(Plant):
         self.show()
 
      def show(self) -> None:
-            super().show()
-            print(f"Color: {self._color}")
-            if self.bloom == 1:
-                print("Rose is blooming beautifully!")
-            else:
-                print("Rose has not bloomed yet")
+        super().show()
+        print(f"Color: {self._color}")
+        if self.bloom == 1:
+            print("Rose is blooming beautifully!")
+        else:
+            print("Rose has not bloomed yet")
 
 class Tree(Plant):
-    def __init__(self, espece: str, height: float, time: int,color: str, bloom: str) -> None:
+    def __init__(self, espece: str, height: float, time: int, diameter: float) -> None:
         super().__init__(height,espece,time)
-        self._color = color
-        self._bloom = bloom
+        self._diameter = diameter
+
+        def show(self) -> None:
+            super().show()
+            print(f"Trunk diameter: {self._diameter}")
+
+        def shade(self)-> None:
+
+             
+                    
+                        
 
 
 class Vegetable(Plant):
-
-    def harvest_season()->None:
-
-    def nutritional()->None:
-
