@@ -6,4 +6,3 @@ def ft_water_reminder():
         print("Plants are fine")
     else:
         print("Water the plants!")
-        
