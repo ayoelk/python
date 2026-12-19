@@ -85,18 +85,32 @@ class Vegetable(Plant):
 
     def grow(self, amount: float) -> None:
         super().grow(amount)
-        self._nutritional_value += 1
+        self._nutritional_value = self._nutritional_value + 1
+
+    def age(self) -> None:
+        super().age()
+        self._nutritional_value = self._nutritional_value
 
 
 print("=== Garden Plant Types ===")
 print("=== Flower")
-flower = Flower("Tulip", 20.0, 5, "Red")
-flower.show()
+rose = Flower("Rose", 15.0, 10, "red")
+rose.show()
+print("[asking the rose to bloom]")
+rose.bloom()
+rose.show()
 
 print("=== Tree")
-tree = Tree("Oak", 100.0, 10, 20.0)
+tree = Tree("Oak", 200.0, 365, 5.0)
 tree.show()
+print("[asking the oak to produce shade]")
+tree.produce_shade()
 
 print("=== Vegetable")
-vegetable = Vegetable("Carrot", 10.0, 7, "Spring")
-vegetable.show()
+Tomato = Vegetable("Tomato", 5.0, 10, "April")
+Tomato.show()
+print("[make tomato grow and age for 20 days]")
+for day in range(1, 21):
+    Tomato.grow(2.1)
+    Tomato.age()
+Tomato.show()
